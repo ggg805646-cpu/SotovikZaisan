@@ -1,0 +1,53 @@
+/* Плавность в духе Apple + стеклянная панель вкладок на телефоне */
+:root{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.3,1.25,.4,1)}
+@supports (animation-timing-function:linear(0,1)){
+  :root{--spring:linear(0,.063 4%,.22 8%,.42 13%,.62 19%,.78 25%,.9 32%,.98 39%,1.02 46%,1.035 54%,1.025 65%,1.006 80%,1)}
+}
+/* мягкое нажатие вместо резкого */
+.ib,.lang,.btn,.chip,.gal .nav,nav a,.burger,.fg a.fl{transition:transform .7s var(--spring),background .35s var(--ease),box-shadow .35s var(--ease),border-color .35s,color .35s}
+.ib svg,.burger svg,.wa-fab svg{transition:transform .7s var(--spring)}
+.ib:active,.burger:active{transform:scale(.93);transition-duration:.22s}
+.ib:active svg,.burger:active svg,.wa-fab:active svg{transform:scale(1.14);transition-duration:.22s}
+.lang:active,.chip:active{transform:scale(.95);transition-duration:.22s}
+.btn:active{transform:scale(.97);transition-duration:.22s}
+/* свет под пальцем */
+.btn,.chip,.lang{position:relative;overflow:hidden}
+.btn:after,.chip:after,.lang:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s var(--ease);background:radial-gradient(90px circle at var(--px,50%) var(--py,50%),rgba(255,255,255,.55),transparent 70%)}
+.lit:after{opacity:1;transition-duration:.12s}
+/* плавное появление блоков и меню */
+.rv{transition:opacity .9s var(--ease),transform .9s var(--ease),background .35s}
+nav.show{transform-origin:top right;animation:menu .55s var(--spring)}
+@keyframes menu{from{opacity:0;transform:translateY(-10px) scale(.9)}}
+
+.tabbar{display:none}
+@media(max-width:900px){
+  .tabbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:19;padding:5px;border-radius:99px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.55);box-shadow:0 10px 30px rgba(10,34,71,.16);--glass-accent:#1769ff;--glass-blur:4}
+  .tabbar a{flex:1;display:grid;place-items:center;min-height:46px;text-align:center;font-size:12.5px;line-height:1.15;font-weight:600;border-radius:99px;-webkit-tap-highlight-color:transparent}
+  .wa-fab{bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
+  body{padding-bottom:80px}
+}
+@media(prefers-reduced-transparency:reduce){.tabbar{background:#fff}}
+@media(prefers-reduced-motion:reduce){nav.show{animation:none}.btn:after,.chip:after,.lang:after{transition:none}}
+
+/* стеклянное меню под тремя полосками */
+.more{display:none}
+@media(max-width:900px){
+  html.has-more #burger{display:none}
+  .more{display:block;position:relative;flex:none;--glass-blur:14;--glass-tint:rgba(255,255,255,.72)}
+  .more-btn{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:99px;background:rgba(255,255,255,.6);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .more-btn svg{width:24px;height:24px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round}
+  .more>div{width:250px;padding:8px;border-radius:28px}
+  .more>div a{display:block;padding:12px 16px;font-weight:600;border-radius:99px;white-space:nowrap}
+  .more>div a[aria-current]{color:#1769ff}
+}
+@media(max-width:560px){
+  .more-btn{width:40px;height:40px}
+  .hdr .logo{white-space:nowrap;font-size:14px;gap:8px}
+}
+@media(max-width:900px){
+  .hdr-in{gap:10px}
+  .hdr .logo{font-size:13px;gap:7px;min-width:0}
+  .more{width:38px!important;height:38px!important;min-width:0!important;min-height:0!important;margin-left:6px;padding:0}
+  .more-btn{width:100%!important;height:100%!important;padding:0!important}
+  .more-btn svg{width:22px;height:22px;display:block}
+}
