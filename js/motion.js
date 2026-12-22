@@ -10,12 +10,15 @@
   btn.addEventListener('click',function(){
     var bright=root.getAttribute('data-mode')!=='bright',r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
     try{localStorage.setItem('sz_mode',bright?'bright':'night')}catch(e){}
-    if(still||!document.startViewTransition)return apply(bright);
-    // новый режим расходится кругом от кнопки
-    document.startViewTransition(function(){apply(bright)}).ready.then(function(){
-      root.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle(150vmax at '+x+'px '+y+'px)']},{duration:700,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'});
-    });
+    apply(bright);
+    if(still||!document.body.animate)return;
+    // волна света от кнопки. View Transition убран: на Android из-за него прыгала шапка
+    var w=document.createElement('div');w.className='wave';w.style.left=x+'px';w.style.top=y+'px';
+    document.body.appendChild(w);setTimeout(function(){w.remove()},800);
   });
+  // стекло Liquid Glass на верхней капсуле
+  var G=window.LiquidGlass&&window.LiquidGlass.glass;
+  if(G)G(document.getElementById('hdr'));
   // волна от пальца
   document.addEventListener('pointerdown',function(e){
     var t=!still&&e.target.closest&&e.target.closest('.btn,.chip,.app,.card');if(!t)return;

@@ -79,7 +79,7 @@ function home() {
   const rail = (t, l) => l.length ? `<section class="sec wrap"><div class="sec-h"><h2>${t}</h2><a class="link" href="#/catalog">${T("Все товары")}</a></div><div class="rail">${cards(l.slice(0, 8))}</div></section>` : "";
   const today = (cls, t, href, p) => p ? `<a class="today ${cls}" href="${href}"><h2>${t}</h2><img src="${imgSrc(p, 0)}" alt="" loading="lazy"><span class="btn sm">${T("Смотреть")}</span></a>` : "";
   return `<div class="wrap widgets">
-  <div class="w big"><h1>${T("Техника под рукой")}</h1><img src="${esc(C.heroImage)}" alt="${T("Смартфон")}"><a class="btn pri" href="#/catalog">${T("Смотреть каталог")}</a></div>
+  <div class="w big"><h1>${T("Техника под рукой")}</h1><div class="hero-art"><img class="a" src="${esc(C.heroImageBack || C.heroImage)}" alt=""><img class="b" src="${esc(C.heroImage)}" alt="${T("Смартфон")}"></div><a class="btn pri" href="#/catalog">${T("Смотреть каталог")}</a></div>
   <div class="w talk"><h3>WhatsApp</h3>${waBtn(T("Написать в WhatsApp"), "btn")}</div>
   <a class="w time" href="#/contacts"><h3>${T("Контакты")}</h3><div class="dl">${hoursHtml()}</div></a></div>
   <section class="sec wrap"><div class="apps">${catList().map(([k, v]) => `<a class="app" href="#/catalog?cat=${k}"><i><img class="${catImgCls(k)}" src="${window.CAT_IMG[k]}" alt=""></i><span>${v}</span></a>`).join("")}</div></section>
