@@ -132,3 +132,6 @@ h1,.sec-h h2{animation:up .8s cubic-bezier(.22,1,.36,1) backwards}@keyframes up{
 .big .hero-art img{position:absolute;width:auto;max-width:54%;height:86%;object-fit:contain;transition:margin-top .15s linear;animation:up .9s .1s cubic-bezier(.22,1,.36,1) backwards}
 .big .hero-art .a{left:8%;top:12%;rotate:-8deg}.big .hero-art .b{right:8%;top:3%;rotate:6deg;animation-delay:.25s}
 @media(max-width:760px){.hero-art{height:290px}}
+
+/* кнопка заявки: ровно по ширине блока */
+.svcband>.btn{display:flex;width:100%}
