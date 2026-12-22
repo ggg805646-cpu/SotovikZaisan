@@ -92,14 +92,13 @@ html:not([data-mode=bright]) .btn.pri{background:linear-gradient(#2275d6,#0b53bd
 html:not([data-mode=bright]) .wa-fab{background:#1b9e4c}
 html:not([data-mode=bright]) .chip.on{background:#c9ceda}
 #mode svg{transition:rotate .6s cubic-bezier(.3,1.5,.4,1)}html[data-mode=bright] #mode svg{rotate:180deg}
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 
 /* анимации. translate/scale/rotate не мешают появлению при прокрутке (transform) */
 .hdr{animation:island .9s cubic-bezier(.3,1.35,.4,1) backwards}@keyframes island{from{scale:.3 1;opacity:0}}
 .tabbar{animation:dock .8s .25s cubic-bezier(.3,1.35,.4,1) backwards}@keyframes dock{from{translate:0 140%}}
 .mark{animation:tilt 5s 1s ease-in-out infinite}@keyframes tilt{8%{rotate:-12deg}16%{rotate:9deg}24%,100%{rotate:0deg}}
 h1,.sec-h h2{animation:up .8s cubic-bezier(.22,1,.36,1) backwards}@keyframes up{from{translate:0 26px;opacity:0;filter:blur(8px)}}
-.big img{animation:float 5s ease-in-out infinite}.today img{animation:float 6s ease-in-out infinite}.today.s img{animation-delay:-3s}@keyframes float{50%{translate:0 -12px;rotate:2deg}}
+.today img{animation:float 6s ease-in-out infinite}.today.s img{animation-delay:-3s}@keyframes float{50%{translate:0 -12px;rotate:2deg}}
 .w,.today,.final{position:relative;overflow:hidden}
 .w:after,.today:after,.final:after{content:"";position:absolute;inset:-20% auto -20% 0;width:40%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);transform:translateX(-160%) skewX(-18deg);animation:shine 7s ease-in-out infinite}
 @keyframes shine{40%,100%{transform:translateX(420%) skewX(-18deg)}}
@@ -115,3 +114,21 @@ h1,.sec-h h2{animation:up .8s cubic-bezier(.22,1,.36,1) backwards}@keyframes up{
 .rip{position:absolute;width:24px;height:24px;margin:-12px;border-radius:50%;background:rgba(140,190,255,.6);pointer-events:none;animation:rip .7s ease-out forwards}@keyframes rip{to{scale:14;opacity:0}}
 @media(max-width:420px){.logo{font-size:12px;gap:6px}.ib,.lang{min-width:36px;width:36px;height:36px}.hdr-in{gap:3px}.hdr-act{gap:0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+
+
+/* верхняя капсула: жидкое стекло и анимации */
+.hdr{background:rgba(255,255,255,.08);--glass-blur:4;--glass-bezel:20;--glass-depth:30}
+.hdr-in{position:relative;border-radius:99px;overflow:hidden}
+.hdr-in:after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:translateX(-130%) skewX(-20deg);animation:sweep 5s 1s ease-in-out infinite}
+@keyframes sweep{35%,100%{transform:translateX(450%) skewX(-20deg)}}
+.hdr-act>*{animation:pop .6s .35s cubic-bezier(.3,1.6,.4,1) backwards;transition:scale .3s cubic-bezier(.3,1.8,.4,1)}
+.hdr-act>:nth-child(2){animation-delay:.45s}.hdr-act>:nth-child(3){animation-delay:.55s}.hdr-act>:nth-child(4){animation-delay:.65s}
+.hdr-act>:active{scale:.82}
+.wave{position:fixed;width:40px;height:40px;margin:-20px;border-radius:50%;z-index:300;pointer-events:none;border:2px solid rgba(255,255,255,.8);box-shadow:0 0 40px rgba(120,180,255,.8),inset 0 0 20px rgba(255,255,255,.6);animation:wave .75s ease-out forwards}
+@keyframes wave{to{scale:40;opacity:0}}
+
+/* два телефона: наклон и движение при прокрутке, как на старом сайте */
+.hero-art{position:relative;width:100%;max-width:420px;height:340px}
+.big .hero-art img{position:absolute;width:auto;max-width:54%;height:86%;object-fit:contain;transition:margin-top .15s linear;animation:up .9s .1s cubic-bezier(.22,1,.36,1) backwards}
+.big .hero-art .a{left:8%;top:12%;rotate:-8deg}.big .hero-art .b{right:8%;top:3%;rotate:6deg;animation-delay:.25s}
+@media(max-width:760px){.hero-art{height:290px}}
